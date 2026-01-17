@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AscernX | Infrastructures de Croissance Privées</title>
+    <!-- Chargement du script Tally pour les popups -->
+    <script src="https://tally.so/widgets/embed.js" async></script>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background:#050505; color:#fff; line-height:1.6; overflow-x:hidden; }
+
+        .container { max-width: 800px; margin:0 auto; padding:2rem 1.2rem; }
+
+        /* HEADER / LOGO */
+        header { text-align:center; margin-bottom:3rem; animation:fadeInDown 0.8s ease-out forwards; }
+        .brand { font-size:2.2rem; font-weight:900; letter-spacing:-1px; background: linear-gradient(to right, #fff, #c0c0c0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .tagline { color:#555; font-weight:500; margin-top:0.2rem; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 3px; }
+
+        /* URGENCY BANNER */
+        .countdown { background: #111; padding:0.6rem; border-radius:4px; text-align:center; margin-bottom:3rem; border: 1px solid #222; animation:fadeIn 1s ease 0.3s forwards; opacity:0; }
+        .countdown-label { font-size:0.75rem; font-weight:500; color: #888; letter-spacing: 1px; }
+        .countdown-timer { font-size:1.1rem; font-weight:700; color: #ffd700; margin-top: 4px; }
+
+        /* HERO SECTION */
+        .hero { text-align:center; margin-bottom:4rem; animation:fadeInUp 0.8s ease 0.6s forwards; opacity:0; }
+        .pre-title { font-size:0.85rem; color:#888; font-weight:600; margin-bottom:1.5rem; display:block; letter-spacing: 2px; text-transform: uppercase; }
+        .hero h2 { font-size:clamp(1.8rem, 6vw, 2.8rem); font-weight:800; line-height:1.2; margin-bottom:2rem; letter-spacing: -0.5px; }
+        .highlight { color:#ffd700; }
+        .hero p { font-size:1.1rem; color:#888; max-width:600px; margin:0 auto; font-weight: 400; line-height: 1.8; }
+
+        /* THE OFFER - GRID */
+        .offer-section { background:#0a0a0a; padding:3rem 2rem; border-radius:4px; margin-bottom:4rem; border:1px solid #1a1a1a; animation:fadeIn 1s ease 0.9s forwards; opacity:0; }
+        .offer-section h3 { font-size:1.5rem; margin-bottom:2.5rem; text-align:center; font-weight: 700; letter-spacing: -0.5px; }
+        
+        .benefit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .benefit-item { background: transparent; padding:0; transition: all 0.3s ease; }
+        .benefit-item h4 { font-size:1rem; margin-bottom:0.8rem; color:#fff; display: flex; align-items: center; gap: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+        .benefit-item h4 span { color: #ffd700; font-size: 1.2rem; }
+        .benefit-item p { color:#666; font-size:0.9rem; line-height: 1.6; }
+
+        /* CTA SECTION */
+        .cta-wrapper { text-align: center; margin: 4rem 0; }
+        .cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        
+        .cta-button { 
+            display:inline-block; 
+            border: 1px solid #fff; 
+            color:#fff; 
+            padding:1rem 2rem; 
+            border-radius:2px; 
+            text-decoration:none; 
+            font-size:0.85rem; 
+            font-weight:700; 
+            transition: all 0.4s; 
+            text-transform:uppercase; 
+            letter-spacing: 2px; 
+            cursor: pointer; 
+            background: transparent;
+            position: relative;
+            overflow: hidden;
+            min-width: 280px;
+        }
+
+        .cta-button.secondary {
+            border-color: #ffd700;
+            color: #ffd700;
+        }
+        
+        .cta-button:hover { 
+            background:#fff; 
+            color:#000; 
+            transform: translateY(-2px); 
+            box-shadow: 0 10px 20px rgba(255,255,255,0.1);
+        }
+
+        .cta-button.secondary:hover {
+            background: #ffd700;
+            color: #000;
+            border-color: #ffd700;
+            box-shadow: 0 10px 20px rgba(255,215,0,0.1);
+        }
+
+        .cta-subtext { display: block; margin-top: 1.5rem; color: #444; font-size: 0.75rem; font-style: italic; }
+
+        /* SELECTION PROCESS */
+        .steps { margin-bottom:4rem; animation:fadeIn 1s ease 1.2s forwards; opacity:0; }
+        .steps h3 { text-align:left; margin-bottom:2.5rem; font-size:1.4rem; color: #ffd700; text-transform: uppercase; letter-spacing: 1px; }
+        .step-card { display:flex; gap:2rem; background:transparent; padding:1.5rem 0; border-bottom:1px solid #111; align-items: start; }
+        .step-num { color:#333; font-weight:900; font-size:2rem; line-height: 1; flex-shrink:0; }
+        .step-content h4 { font-size:1.1rem; margin-bottom:0.4rem; color: #fff; }
+        .step-content p { color:#555; font-size:0.9rem; }
+
+        /* GUARANTEE */
+        .guarantee { background:#0a0a0a; padding:2.5rem; border-radius:4px; text-align:center; margin-bottom:4rem; border:1px solid #1a1a1a; }
+        .guarantee-badge { font-weight:700; color:#fff; text-transform:uppercase; letter-spacing:2px; font-size:0.75rem; margin-bottom:1rem; display:block; }
+        .guarantee p { color: #555; font-size: 0.9rem; max-width: 500px; margin: 0 auto; line-height: 1.6; }
+
+        /* FOOTER */
+        footer { border-top:1px solid #111; padding-top:4rem; text-align:center; color:#333; font-size:0.75rem; padding-bottom: 3rem; }
+        .footer-links { margin-bottom: 2rem; }
+        .footer-links a { color: #555; text-decoration: none; margin: 0 1rem; }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+        @keyframes fadeInDown { from {opacity:0; transform:translateY(-20px);} to {opacity:1; transform:translateY(0);} }
+        @keyframes fadeInUp { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+
+        @media (max-width:650px){
+            .benefit-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            .hero h2 { font-size: 1.8rem; }
+            .cta-button { width: 100%; min-width: auto; }
+            .cta-group { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <div class="brand">AscernX</div>
+            <div class="tagline">Operating Systems for Elite Founders</div>
+        </header>
+
+        <!-- URGENCY -->
+        <div class="countdown">
+            <div class="countdown-label">STATUS : SELECTION EN COURS POUR LA PROCHAINE FENÊTRE D'IMPLÉMENTATION</div>
+            <div class="countdown-timer">
+                <span id="spots">2</span> SLOTS RESTANTS
+            </div>
+        </div>
+
+        <!-- HERO -->
+        <div class="hero">
+            <span class="pre-title">Infrastructure Architecture</span>
+            <h2>Si Votre Business Dépend Encore de <span class="highlight">Votre Présence</span>, Vous N'avez Pas Un Business.</h2>
+            <p>AscernX déploie les infrastructures invisibles qui détachent votre temps de vos revenus. Réservé aux entrepreneurs cherchant la scalabilité totale.</p>
+        </div>
+
+        <!-- THE CORE OFFER -->
+        <div class="offer-section">
+            <h3>L'Infrastructure OS 👇</h3>
+            <div class="benefit-grid">
+                <div class="benefit-item">
+                    <h4><span>01</span> Filtre Automatisé</h4>
+                    <p>Système de triage pour n'accepter en appel que les profils à haute valeur.</p>
+                </div>
+                <div class="benefit-item">
+                    <h4><span>02</span> Nexus CRM</h4>
+                    <p>Centralisation absolue de la donnée client et des processus opérationnels.</p>
+                </div>
+                <div class="benefit-item">
+                    <h4><span>03</span> Retargeting</h4>
+                    <p>Suivi automatique par email pour maximiser la conversion de chaque lead.</p>
+                </div>
+                <div class="benefit-item">
+                    <h4><span>04</span> Pilotage Data</h4>
+                    <p>Lecture chirurgicale de vos KPIs pour des décisions basées sur la réalité.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-wrapper">
+            <div class="cta-group">
+                <!-- Bouton Diagnostic (Tally) -->
+                <button 
+                    data-tally-open="rjOpAX" 
+                    data-tally-layout="modal" 
+                    data-tally-width="500" 
+                    class="cta-button">
+                    1. Faire mon diagnostic
+                </button>
+
+                <!-- Bouton Direct (Calendly) -->
+                <a href="https://calendly.com/ascernx/30min" target="_blank" class="cta-button secondary">
+                    2. Réserver un créneau
+                </a>
+            </div>
+            <span class="cta-subtext">Le diagnostic est recommandé pour valider votre éligibilité avant l'appel.</span>
+        </div>
+
+        <!-- SELECTION PROCESS -->
+        <div class="steps">
+            <h3>Selection & Deployment</h3>
+            <div class="step-card">
+                <div class="step-num">01</div>
+                <div class="step-content">
+                    <h4>Diagnostic Technique</h4>
+                    <p>Analyse de la dette technique. Pourquoi votre structure actuelle sature ?</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-num">02</div>
+                <div class="step-content">
+                    <h4>Architecture</h4>
+                    <p>Modélisation de votre écosystème d'automatisation sur-mesure.</p>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-num">03</div>
+                <div class="step-content">
+                    <h4>Déploiement</h4>
+                    <p>Installation et transfert de contrôle de votre nouvelle infrastructure.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- GUARANTEE -->
+        <div class="guarantee">
+            <span class="guarantee-badge">Garantie d'Architecture</span>
+            <p>Infrastructure fonctionnelle livrée sous 10 jours. Si l'OS n'est pas opérationnel à 100%, nous travaillons gratuitement jusqu'à ce qu'il le soit.</p>
+        </div>
+
+        <footer>
+            <div class="footer-links">
+                <a href="#">Conditions</a>
+                <a href="#">Confidentialité</a>
+            </div>
+            <p>© 2026 AscernX. Private Business Infrastructures.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Logic de rareté dynamique
+        let spots = 2;
+        const spotElement = document.getElementById('spots');
+        
+        // Simulation de mise à jour des places (optionnel)
+        setInterval(()=>{
+            if(Math.random() > 0.95 && spots > 1){ 
+                spots--; 
+                if(spotElement) spotElement.textContent = spots;
+            }
+        }, 120000);
+    </script>
+</body>
+</html>
